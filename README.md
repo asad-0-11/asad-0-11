@@ -1,9 +1,9 @@
 <h1 align="center">Hi, I'm Asad Ullah 👋</h1>
 
 <p align="center">
-  <strong>Senior Full-Stack & Mobile Engineer</strong> · Next.js / TypeScript / NestJS / Flutter<br/>
-  Multi-Tenant SaaS · Data Dashboards · AI Workflows · Hardware & BLE Integrations<br/>
-  <em>Remote · Gujranwala, Pakistan · UTC+5 (4-6 hrs overlap with EU/UK/US)</em>
+  <strong>Full-Stack Engineer</strong> · TypeScript / Node · NestJS · React · Flutter<br/>
+  Multi-tenant B2B SaaS · role-based portals · AI-assisted reporting · BLE / hardware integration<br/>
+  <em>Remote · Gujranwala, Pakistan · UTC+5 (4–6 h overlap with EU / UK / US)</em>
 </p>
 
 <p align="center">
@@ -14,58 +14,76 @@
 
 ---
 
-## 👨‍💻 About Me
+## About
 
-Full-stack engineer with **4+ years** of experience engineering and scaling multi-tenant B2B SaaS platforms, real-time analytics dashboards, and AI-assisted automation systems. I work fully remote with client teams across the **Netherlands, UK, and USA**.
+Full-stack engineer with 4+ years building and running multi-tenant B2B SaaS
+platforms, role-based portals, and AI-assisted reporting for clients in the
+**Netherlands, UK and USA** — fully remote.
 
-- ⚡ **Core Strengths:** Clean Architecture, RBAC & Multi-tenancy, Async Team Autonomy, High-performance Web & Mobile Apps.
-- 💬 **Communication:** Clear written specs, async PR reviews, minimal meetings required.
+Currently the **sole engineer on a 71-model, multi-campus school platform in
+production** (NestJS · Prisma · PostgreSQL, ~420 tests, deployed on bare metal
+behind Cloudflare), from data model and API through the React SPA to the server
+it runs on.
+
+> **Most of my production work lives in private client repositories.** This
+> account hosts *extracted, publishable patterns* from those systems — the
+> architecture, minus the client code — each with tests and CI.
 
 ---
 
-## 🛠 Tech Stack & Core Skills
+## Extracted patterns (public, tested)
+
+- 🧩 **[prisma-tenant-isolation](https://github.com/asad-0-11/prisma-tenant-isolation)**
+  — row-level multi-tenancy as **one Prisma `$extends` query hook** instead of a
+  `where: { tenantId }` you have to remember everywhere. Tests prove
+  cross-tenant reads and writes return / change nothing; fails closed with no
+  tenant context.
+
+- 🛡️ **[permission-guards](https://github.com/asad-0-11/permission-guards)**
+  — a **fail-closed** permission model: framework-agnostic AND / OR evaluation
+  (no role-name string checks) plus a NestJS guard that **denies any route you
+  forgot to decorate** instead of the usual fail-open `return true`.
+
+- 🧱 **[multitenant-saas-starter](https://github.com/asad-0-11/multitenant-saas-starter)**
+  — NestJS + Prisma starter wiring both patterns together, with JWT
+  access/refresh rotation and a `TenantMembership` model. 16 tests, CI green.
+
+- 📡 **[ble-sensor-dashboard](https://github.com/asad-0-11/ble-sensor-dashboard)**
+  — Flutter BLE scanner + live telemetry charts (`flutter_reactive_ble` +
+  `fl_chart`), the service-layer pattern from production field-service apps.
+
+---
+
+## Tech
 
 | Category | Technologies |
 |---|---|
-| **Core Skills** | **React**, **React Native**, **JavaScript**, **TypeScript**, **Git** |
-| **Frontend & Web** | Next.js, React, Tailwind CSS, SvelteKit, HTML5/CSS3 |
-| **Backend & APIs** | Node.js, NestJS, Express, REST APIs, WebSockets, Socket.IO |
-| **Databases & ORM** | PostgreSQL, MongoDB, Prisma, Redis, Supabase |
-| **Mobile & Hardware**| React Native (Expo), Flutter, SwiftUI (iOS), BLE (Bluetooth Low Energy) |
-| **DevOps & Tools** | GitHub Actions, CI/CD, AWS, GCP, Docker, Postman, Figma |
+| **Languages** | TypeScript, JavaScript, Dart, Swift, PHP, SQL |
+| **Frontend** | React, Next.js, Vite, SvelteKit, Tailwind, Radix UI, Redux Toolkit, TanStack Query |
+| **Backend** | Node.js, NestJS, Express, Prisma, Mongoose, PostgreSQL, MongoDB, Redis, Socket.IO |
+| **Mobile & device** | Flutter, React Native (Expo), SwiftUI, UIKit, BLE / CoreBluetooth, offline-first sync |
+| **AI** | Gemini (vision + tool-use agents), Whisper, LangChain, RAG, agent / tool-loop design |
+| **Cloud & infra** | Hetzner / Nginx / PM2, Cloudflare, GCP (Storage, Functions), Firebase, Supabase, GitHub Actions |
 
 ---
 
-## 🌟 Featured Open-Source Repositories
+## Flagship client projects
 
-- 🏢 **[multitenant-saas-starter](https://github.com/asad-0-11/multitenant-saas-starter)** ⭐  
-  *Production-ready multi-tenant B2B SaaS boilerplate* built with NestJS, Prisma, PostgreSQL, JWT refresh rotation, tenant middleware, and RBAC permissions.
-
-- 📡 **[ble-sensor-dashboard](https://github.com/asad-0-11/ble-sensor-dashboard)** ⭐  
-  *Flutter BLE mobile application starter* featuring Bluetooth device scanning, live telemetry streams, and real-time interactive charts (`flutter_reactive_ble` + `fl_chart`).
-
----
-
-## 🚀 Flagship Client Projects
-
-| Project | Stack & Highlights | Links / Repo |
+| Project | Stack & highlights | Links |
 |---|---|---|
-| **Hadran Education Platform** | Next.js, Express, MongoDB, Node.js<br>Role-based SaaS serving 5,000+ students. Automated PDF reporting, attendance & behavior tracking. | 🔗 [Live Site](https://kenteen.org) · 🔒 [Repo](https://github.com/asad-0-11/hadran-platform-backend) |
-| **Elevate POS System** | SvelteKit, Supabase, Socket.IO<br>Multi-branch points POS across 20+ branches with barcode scanning and live inventory telemetry. | 🔗 [Live Site](https://kenteenplus.org) · 🔒 [Repo](https://github.com/asad-0-11/elevate-pos) |
-| **TxPlus Therapy Management** | React, TypeScript, Radix UI, AI Workflows<br>Therapy caseload portal with AI-assisted quarterly progress report workflow (cut prep time from days to hours). | 🔗 [Live Site](https://hadrantx.org) · 🔒 [Repo](https://github.com/asad-0-11/txplus-therapy) |
-| **CursusOptimaal LMS** | Next.js 14, NestJS, MongoDB, Expo<br>Multi-tenant LMS monorepo with learner, instructor & company portals + companion Expo app. | 🔗 [Live Site](https://cursusoptimaal.nl) · 🔒 [Repo](https://github.com/asad-0-11/cursusoptimaal-lms) |
-| **AhMChaya Healthcare** | SwiftUI (iOS), Express, Prisma, PostgreSQL<br>Hospital ward iPad system with offline HLS video sync and real-time WebSocket communications. | 🔒 [iOS Repo](https://github.com/asad-0-11/ahmachya-ios) · 🔒 [Backend Repo](https://github.com/asad-0-11/AhMchaya) |
-| **Kaelo BLE Mobile** | Flutter, Dart, BLE<br>Field engineering mobile app for UK client: Bluetooth Low Energy sensor scanning & live telemetry graphing. | 🔒 [Repo](https://github.com/asad-0-11/kaelo-ble) |
+| **Hadran Education Platform** | Node · Express · MongoDB · React 19<br>Role-based SaaS for a special-education network of 5,000+ students. Automated DOCX/PDF reporting replacing spreadsheets. | 🔗 [kenteen.org](https://kenteen.org) |
+| **Elevate POS** | SvelteKit → Next.js · Supabase → MongoDB · Socket.IO<br>Points-based POS across 20+ branches — inventory, membership tiers, barcode/QR checkout, real-time multi-terminal sync. | 🔗 [kenteenplus.org](https://kenteenplus.org) |
+| **TxPlus Therapy Management** | React · TypeScript · Radix UI · AI report API<br>Therapist + coordinator portals with an AI-assisted quarterly report workflow (Draft → Review → Approve). Prep time days → hours. | 🔗 [hadrantx.org](https://hadrantx.org) |
+| **Student 360** | React 19 · TypeScript · dynamic form builder<br>Full student lifecycle — application portal, 11-stage admissions funnel, standardized-assessment tracking, AI IEP summaries, DOE transcripts. | 🔒 private |
+| **AhMChaya Healthcare** | SwiftUI (iPad) · Express · Prisma · PostgreSQL · GCS<br>Hospital ward system with a server-side HLS transcode pipeline and a bespoke offline video cache on iOS. | 🔒 private |
+| **CampusNama** | NestJS · Prisma · PostgreSQL · React 19 · Baileys · Gemini<br>71-model multi-campus school SaaS — fees/ledger engine, exams, syllabus vision extraction, payroll, WhatsApp gateway + AI agent. Sole engineer. | 🔒 private |
 
 ---
 
-## 📫 Connect With Me
+## Contact
 
 - **Email:** [asad786mehar786@gmail.com](mailto:asad786mehar786@gmail.com)
 - **LinkedIn:** [linkedin.com/in/asad-mehar-b53295241](https://www.linkedin.com/in/asad-mehar-b53295241)
-- **WhatsApp / Direct:** +92 309 6024928
+- **Direct:** +92 309 6024928
 
----
-<p align="center">
-  <em>Available for remote full-time roles & high-impact B2B contract projects.</em>
-</p>
+<p align="center"><em>Open to remote full-time roles and B2B SaaS contracts.</em></p>
